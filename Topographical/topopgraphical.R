@@ -304,9 +304,13 @@ ros <- readRDS(rds_path)
 # eg. "UTS2_Th17_48,IFITM3_Th17_48". One row per feature for each rule.
 feature_rows <- ros$main %>%
   mutate(rule_id = row_number()) %>%
+<<<<<<< Updated upstream
   separate_rows(features, levels, cuts, sep = ",")
 
 cat("Rows after separation:", nrow(feature_rows), "\n")
+=======
+  separate_rows(features, levels, cuts, sep = ",")cat("Rows after separation:", nrow(feature_rows), "\n")
+>>>>>>> Stashed changes
 cat("Nr unique features: ", n_distinct(feature_rows$features), "\n")
 
 # Hur många regler per beslutsklass som innehåller varje feature (för hovertexten)
@@ -451,3 +455,7 @@ plot_feature_surface(
   hover_mat = to_matrix(make_hover(grid_akima, grid_akima$z), ip$x, ip$y),
   title     = "Features: Akima-surface"
 )
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
