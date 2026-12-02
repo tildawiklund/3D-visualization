@@ -7,13 +7,7 @@ library(data.table)
 rules <- readRDS("RhCMVSIV_Pulinkalaetal.rds") # needs to be in same folder
 fwrite(rules,'rules_in_excel.csv', sep = ";")
 
-# to see content
-colnames(rules)
-head(rules)
 
-# if rules is a data.frame from RuleExperiment / R.ROSETTA
-nrow(rules)
-sum(rules$accuracy >= 0.8 & rules$support >= 6 & rules$decisionCoverage >= 0.1)
 
 # The code for connecting to github (and that supports the 3D visualisation)
 #devtools::install_github("tildawiklund/Cytoscape-3D-visualisation")
@@ -32,18 +26,50 @@ cytoscapePing() # to see if Cytoscape is open
 commandsRun("cy3d set renderer rendererID=org.baderlab.cy3d") 
 
 # Generate info for 3D Cytoscape + connect
-vis <- visunetcyto3D(rules, minAcc = 0.8, minSupp = 6, minDecisionCoverage = 0.1, title = "Circular + Node conn, RhCMVSIV", Z = "Node connection", layout = "circular") 
-vis <- visunetcyto3D(rules, minAcc = 0.8, minSupp = 6, minDecisionCoverage = 0.1, title = "Force directed + Node conn, RhCMVSIV", Z = "Node connection", layout = "force-directed") 
+vis <- visunetcyto3D(rules, 
+                     minAcc = 0.8, 
+                     minSupp = 6, 
+                     minDecisionCoverage = 0.1,
+                     format = "force-directed",
+                     title = "Force-directed, nodeConnection, RhCMVSIV",
+                     Z="NodeConnection") 
+vis <- visunetcyto3D(rules, 
+                     minAcc = 0.8, 
+                     minSupp = 6, 
+                     minDecisionCoverage = 0.1,
+                     format = "force-directed",
+                     title = "Force-directed, meanDecisionCoverage, RhCMVSIV",
+                     Z="meanDecisionCoverage")
+vis <- visunetcyto3D(rules, 
+                     minAcc = 0.8, 
+                     minSupp = 6, 
+                     minDecisionCoverage = 0.1,
+                     format = "force-directed",
+                     title = "Force-directed, meanAcc, RhCMVSIV",
+                     Z="meanAcc")
+vis <- visunetcyto3D(rules, 
+                     minAcc = 0.8, 
+                     minSupp = 6, 
+                     minDecisionCoverage = 0.1,
+                     format = "force-directed",
+                     title = "Force-directed, meanSupp, RhCMVSIV",
+                     Z="meanSupp")
+vis <- visunetcyto3D(rules, 
+                     minAcc = 0.8, 
+                     minSupp = 6, 
+                     minDecisionCoverage = 0.1, 
+                     format = "circular",
+                     title = "Circular, NodeConnection, RhCMVSIV",
+                     axes=FALSE) 
 
-
-
-
-vis <- visunetcyto3D(rules, minAcc = 0.8, minSupp = 6, minDecisionCoverage = 0.1, title = "Force directed, 3D, RhCMVSIV, Z = Node connection", Z = "Node connection") 
-
-vis <- visunetcyto3D(rules, minAcc = 0.8, minSupp = 6, minDecisionCoverage = 0.1, title = "3D, RhCMVSIV, Z = Node connection") 
-vis <- visunetcyto3D(rules, minAcc = 0.8, minSupp = 6, minDecisionCoverage = 0.1, title = "TEST with parameter = mean Supp", Z="meanSupp") 
-vis <- visunetcyto3D(rules, minAcc = 0.8, minSupp = 6, minDecisionCoverage = 0.1, title = "TEST with parameter = meancoverage", Z = "meanDecisionCoverage") 
-vis <- visunetcyto3D(rules, minAcc = 0.8, minSupp = 6, minDecisionCoverage = 0.1, title = "TEST with parameter = meanAcc", Z = "meanAcc") 
+# This one is to show what happens when entering a wrong Z and format
+vis <- visunetcyto3D(rules, 
+                     minAcc = 0.8, 
+                     minSupp = 6, 
+                     minDecisionCoverage = 0.1, 
+                     title = "Testing",
+                     format ="test",
+                     Z= "t") 
 
 
 #  ---- 
@@ -57,7 +83,11 @@ commandsRun("cy3d set renderer rendererID=org.cytoscape.ding") # 2D
 library(clusterProfiler)
 library(org.Hs.eg.db)
 # Generate info for 2D Cytoscape + connect
-vis <- visunetcyto(rules, minAcc = 0.8, minSupp = 6, minDecisionCoverage = 0.1, title = "2D visualisation RhCMVSIV")
+vis <- visunetcyto(rules, 
+                   minAcc = 0.8, 
+                   minSupp = 6, 
+                   minDecisionCoverage = 0.1, 
+                   title = "2D visualisation RhCMVSIV")
 
 
 # ---- 
